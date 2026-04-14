@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Memory Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div id="win-overlay">
+  <div class="win-box">
+    <div class="win-emoji">🎉</div>
+    <div class="win-title">You Won!</div>
+    <div class="win-sub" id="win-stats"></div>
+    <button class="btn btn-primary" onclick="startGame()">Play Again</button>
+  </div>
+</div>
+
+<div class="wrapper">
+  <header>
+    <h1>Memory Game</h1>
+    <p>Flip · Match · Conquer</p>
+  </header>
+
+  <div class="controls">
+    <div class="difficulty-group">
+      <button class="diff-btn active" data-diff="easy">Easy</button>
+      <button class="diff-btn" data-diff="medium">Medium</button>
+      <button class="diff-btn" data-diff="hard">Hard</button>
+    </div>
+    <div class="theme-group">
+      <button class="theme-btn active" data-theme="animals" title="Animals">🐾</button>
+      <button class="theme-btn" data-theme="space" title="Space">🚀</button>
+      <button class="theme-btn" data-theme="food" title="Food">🍕</button>
+      <button class="theme-btn" data-theme="nature" title="Nature">🌿</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Time</div>
+      <div class="stat-value" id="timer">0:00</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Score</div>
+      <div class="stat-value" id="score">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Moves</div>
+      <div class="stat-value" id="moves">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Combo</div>
+      <div class="stat-value" id="combo">×1</div>
+      <div class="combo-badge" id="combo-badge">COMBO!</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="start-btn" onclick="startGame()">New Game</button>
+    <button class="btn btn-ghost" onclick="showBest()">🏆 Best</button>
+  </div>
+
+  <div class="grid-wrapper">
+    <div id="grid" class="cols-4"></div>
+  </div>
+
+  <div class="best-strip" id="best-strip">
+    Best — Easy: <span id="b-easy">—</span> &nbsp;|&nbsp; Medium: <span id="b-med">—</span> &nbsp;|&nbsp; Hard: <span id="b-hard">—</span>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
